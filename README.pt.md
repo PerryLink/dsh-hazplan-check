@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="Banner do dsh-hazplan-check: à esquerda, o nome do plugin, duas linhas de valor e o rodapé; à direita, duas linhas de exemplo de uma folha HAZOP — a linha 1 deixa a causa vazia (HZ-001), a linha 2 combina o parâmetro caudal com a palavra-guia nenhum mas escreve um desvio de nível (HZ-007); o cabeçalho declara o objeto (HZ-006); abaixo, o desvio aparece como parâmetro mais palavra-guia e os dois canais issues[] e skipped[], com a nota de que uma lista de diferenças vazia não é uma aprovação">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="Banner do dsh-hazplan-check: à esquerda, o nome do plugin, duas linhas de valor e o rodapé; à direita, duas linhas de exemplo de uma folha HAZOP — a linha 1 deixa a causa vazia (HZ-001), a linha 2 combina o parâmetro caudal com a palavra-guia nenhum mas escreve um desvio de nível (HZ-007); o cabeçalho declara o objeto (HZ-006); abaixo, o desvio aparece como parâmetro mais palavra-guia e os dois canais issues[] e skipped[], com a nota de que uma lista de diferenças vazia não é uma aprovação">
 </picture>
 
 # dsh-hazplan-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-hazplan-check
 Registra uma única ferramenta `hazplan_check`. O núcleo de verificação é uma função pura: sem rede, sem chamadas ao modelo, sem escrita de ficheiros; a folha de trabalho é só de leitura.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hazplan-check: o material é lido como WorksheetInput por parseMaterial(); três linhas de exemplo cruzam seis regras de linha numa matriz de resultados (× diferença vai para issues[], √ executada sem diferença também vai para skipped[], – não executada vai para skipped[]); o subject do cabeçalho é verificado à parte por HZ-006; HZ-007 exige que o desvio seja parâmetro mais palavra-guia; os dois canais alimentam a projeção de buildView()">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hazplan-check: o material é lido como WorksheetInput por parseMaterial(); três linhas de exemplo cruzam seis regras de linha numa matriz de resultados (× diferença vai para issues[], √ executada sem diferença também vai para skipped[], – não executada vai para skipped[]); o subject do cabeçalho é verificado à parte por HZ-006; HZ-007 exige que o desvio seja parâmetro mais palavra-guia; os dois canais alimentam a projeção de buildView()">
 </picture>
 
-![dsh-hazplan-check: execução real de terminal](docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
 *Repetição animada de uma execução real registrada neste repositório.*
 

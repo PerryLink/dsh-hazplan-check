@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="dsh-hazplan-check बैनर: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और फ़ुटर; दाईं ओर HAZOP वर्कशीट की दो नमूना पंक्तियाँ — पंक्ति 1 में कारण खाली है (HZ-001), पंक्ति 2 में पैरामीटर प्रवाह और गाइड वर्ड कोई है पर विचलन स्तर लिखा गया है (HZ-007); शीर्षक विषय घोषित करता है (HZ-006); नीचे विचलन = पैरामीटर + गाइड वर्ड और issues[] तथा skipped[] के दो चैनल, साथ में यह नोट कि खाली issues का अर्थ उत्तीर्ण नहीं है">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="dsh-hazplan-check बैनर: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और फ़ुटर; दाईं ओर HAZOP वर्कशीट की दो नमूना पंक्तियाँ — पंक्ति 1 में कारण खाली है (HZ-001), पंक्ति 2 में पैरामीटर प्रवाह और गाइड वर्ड कोई है पर विचलन स्तर लिखा गया है (HZ-007); शीर्षक विषय घोषित करता है (HZ-006); नीचे विचलन = पैरामीटर + गाइड वर्ड और issues[] तथा skipped[] के दो चैनल, साथ में यह नोट कि खाली issues का अर्थ उत्तीर्ण नहीं है">
 </picture>
 
 # dsh-hazplan-check
@@ -43,11 +43,11 @@ dsh plugin --profile <name> add dsh-hazplan-check
 यह एक `hazplan_check` उपकरण पंजीकृत करता है। जाँच का मूल एक शुद्ध फ़ंक्शन है: कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं, कोई फ़ाइल लेखन नहीं; वर्कशीट केवल पढ़ी जाती है।
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check संरचना: सामग्री parseMaterial() से WorksheetInput में पढ़ी जाती है; तीन नमूना पंक्तियाँ परिणाम-मैट्रिक्स में छह पंक्ति-स्तरीय नियमों से मिलती हैं (× अंतर issues[] में जाता है, √ चली पर बिना अंतर भी skipped[] में जाती है, – नहीं चली skipped[] में जाती है); शीर्षक subject की जाँच HZ-006 अलग से करता है; HZ-007 चाहता है कि विचलन = पैरामीटर + गाइड वर्ड; दोनों चैनल buildView() के प्रोजेक्शन में मिलते हैं">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check संरचना: सामग्री parseMaterial() से WorksheetInput में पढ़ी जाती है; तीन नमूना पंक्तियाँ परिणाम-मैट्रिक्स में छह पंक्ति-स्तरीय नियमों से मिलती हैं (× अंतर issues[] में जाता है, √ चली पर बिना अंतर भी skipped[] में जाती है, – नहीं चली skipped[] में जाती है); शीर्षक subject की जाँच HZ-006 अलग से करता है; HZ-007 चाहता है कि विचलन = पैरामीटर + गाइड वर्ड; दोनों चैनल buildView() के प्रोजेक्शन में मिलते हैं">
 </picture>
 
-![dsh-hazplan-check का असली टर्मिनल रन](docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
 *इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
 

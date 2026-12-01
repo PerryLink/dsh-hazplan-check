@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-hero-zh-dark.webp">
-  <img src="docs/assets/dsh-hazplan-check-hero-zh-light.webp" width="100%" alt="dsh-hazplan-check 配图：左列是插件名、两行价值句与页脚；右侧是一份 HAZOP 工作表的两行样例——第 1 行的原因为空（HZ-001），第 2 行工艺参数为流量、引导词为无，偏差却写成「液位高」（HZ-007）；表头已声明 subject（HZ-006）；下方是偏差等于工艺参数与引导词组合的推导，以及 issues[]、skipped[] 两条输出通道，并注明空 issues 不等于通过">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-zh-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-zh-light.webp" width="100%" alt="dsh-hazplan-check 配图：左列是插件名、两行价值句与页脚；右侧是一份 HAZOP 工作表的两行样例——第 1 行的原因为空（HZ-001），第 2 行工艺参数为流量、引导词为无，偏差却写成「液位高」（HZ-007）；表头已声明 subject（HZ-006）；下方是偏差等于工艺参数与引导词组合的推导，以及 issues[]、skipped[] 两条输出通道，并注明空 issues 不等于通过">
 </picture>
 
 # dsh-hazplan-check
@@ -40,7 +40,7 @@ dsh plugin --profile <name> add dsh-hazplan-check
 
 ## 它是什么
 
-![dsh-hazplan-check 真实终端运行](docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
 *本仓库一次真实运行的动图回放。*
 
@@ -49,8 +49,8 @@ dsh plugin --profile <name> add dsh-hazplan-check
 它注册一个 `hazplan_check` 工具，核对核心是纯函数：不联网、不调用模型、不写文件；传入的工作表只读。
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check 结构图：材料经 parseMaterial() 读成 WorksheetInput；三行示例表在核对矩阵里逐行对上六条行级规则（× 差异进 issues[]、√ 已执行无差异也进 skipped[]、– 未执行进 skipped[]），表头 subject 由 HZ-006 单独核对；HZ-007 要求偏差等于工艺参数与引导词的组合；两条通道汇入 buildView() 的投影">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check 结构图：材料经 parseMaterial() 读成 WorksheetInput；三行示例表在核对矩阵里逐行对上六条行级规则（× 差异进 issues[]、√ 已执行无差异也进 skipped[]、– 未执行进 skipped[]），表头 subject 由 HZ-006 单独核对；HZ-007 要求偏差等于工艺参数与引导词的组合；两条通道汇入 buildView() 的投影">
 </picture>
 
 ## 三步上手

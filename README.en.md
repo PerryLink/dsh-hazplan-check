@@ -1,8 +1,8 @@
 <div align="center">
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-hero-en-dark.webp">
-  <img src="docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="dsh-hazplan-check banner: left, the plugin name, two value lines and the footer; right, two sample rows of a HAZOP worksheet — row 1 leaves the cause empty (HZ-001), row 2 pairs parameter flow with guide word none but writes a level deviation (HZ-007); the header declares its subject (HZ-006); below, the deviation is shown as parameter plus guide word, and the issues[] and skipped[] channels, noting that an empty issue list is not a pass">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-dark.webp">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="dsh-hazplan-check banner: left, the plugin name, two value lines and the footer; right, two sample rows of a HAZOP worksheet — row 1 leaves the cause empty (HZ-001), row 2 pairs parameter flow with guide word none but writes a level deviation (HZ-007); the header declares its subject (HZ-006); below, the deviation is shown as parameter plus guide word, and the issues[] and skipped[] channels, noting that an empty issue list is not a pass">
 </picture>
 
 # dsh-hazplan-check
@@ -45,11 +45,11 @@ dsh plugin --profile <name> add dsh-hazplan-check
 It registers one `hazplan_check` tool. The check core is a pure function: no network, no model call, no file writes; the worksheet is read-only.
 
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check structure: the material is read into a WorksheetInput by parseMaterial(); three sample rows meet six row-level rules in a scorecard grid (× difference goes to issues[], √ executed with no difference also goes to skipped[], – not executed goes to skipped[]); the header subject is checked separately by HZ-006; HZ-007 requires the deviation to equal parameter plus guide word; both channels feed the buildView() projection">
+  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check structure: the material is read into a WorksheetInput by parseMaterial(); three sample rows meet six row-level rules in a scorecard grid (× difference goes to issues[], √ executed with no difference also goes to skipped[], – not executed goes to skipped[]); the header subject is checked separately by HZ-006; HZ-007 requires the deviation to equal parameter plus guide word; both channels feed the buildView() projection">
 </picture>
 
-![dsh-hazplan-check: real terminal run](docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
 *Animated replay of a real run recorded in this repository.*
 
