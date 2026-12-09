@@ -76,6 +76,7 @@ async function readMaterial(file: string | undefined, material: string | undefin
 export function apply(ctx: Context, config: ConfigShape): () => void {
   return ctx.tools.register(
     defineTool({
+      deferLoading: true,
       name: TOOL_NAME,
       description:
         'HAZOP 分析表要素齐备性与偏差推导一致性核对（依据公开的危险与可操作性分析标准，仅提示差异，不作出定性结论）本工具只列出材料与所引条款之间的字面差异，供人工复核，不作出任何定性结论。' +
