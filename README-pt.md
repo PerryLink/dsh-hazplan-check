@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="Banner do dsh-hazplan-check: à esquerda, o nome do plugin, duas linhas de valor e o rodapé; à direita, duas linhas de exemplo de uma folha HAZOP — a linha 1 deixa a causa vazia (HZ-001), a linha 2 combina o parâmetro caudal com a palavra-guia nenhum mas escreve um desvio de nível (HZ-007); o cabeçalho declara o objeto (HZ-006); abaixo, o desvio aparece como parâmetro mais palavra-guia e os dois canais issues[] e skipped[], com a nota de que uma lista de diferenças vazia não é uma aprovação">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-hazplan-check: a chamada hazplan_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
+
+<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representação da interface web do resultado de <code>hazplan_check</code> — o caminho da folha HAZOP como entrada e o relatório Markdown real da ferramenta como saída (1 warn, 6 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-hazplan-check
 
@@ -389,7 +388,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 O último comando copia o kit partilhado de `../_shared` para `src/shared/`; volte a executá-lo após cada alteração partilhada.
 
-O núcleo de verificação `src/check.ts` é uma função pura `(input, ruleset, options) => Report` sem contexto de plugin, E/S, relógio nem acesso a modelo, por isso todo o conjunto de regras é testável unitariamente sem credenciais; o pacote de regras `rules/hazplan-check.yaml` é dado, e substituí-lo muda o conjunto de regras. Teste rápido: `node samples/quickstart/run.mjs`. As imagens do README são geradas programaticamente por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow, SVG vetorial, claro e escuro), e podem ser reexecutadas sem risco.
+O núcleo de verificação `src/check.ts` é uma função pura `(input, ruleset, options) => Report` sem contexto de plugin, E/S, relógio nem acesso a modelo, por isso todo o conjunto de regras é testável unitariamente sem credenciais; o pacote de regras `rules/hazplan-check.yaml` é dado, e substituí-lo muda o conjunto de regras. Teste rápido: `node samples/quickstart/run.mjs`. O diagrama de estrutura e os banners hero programáticos continuam a ser gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow, SVG vetorial, claro e escuro; podem ser reexecutados sem risco); o **hero do README é agora uma captura real**, `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`, tirada com Playwright depois de a interface web do DSH v0.3.0-rc.1 renderizar uma sessão fixture com a saída real da ferramenta criada pela tuberia de `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado (2026-12-13). Os banners hero gerados antigos, o diagrama de fluxo e as imagens de demonstração ficam em `docs/assets/` para ligações externas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 

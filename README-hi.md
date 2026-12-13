@@ -1,9 +1,8 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-en-light.webp" width="100%" alt="dsh-hazplan-check बैनर: बाईं ओर प्लगइन का नाम, मूल्य की दो पंक्तियाँ और फ़ुटर; दाईं ओर HAZOP वर्कशीट की दो नमूना पंक्तियाँ — पंक्ति 1 में कारण खाली है (HZ-001), पंक्ति 2 में पैरामीटर प्रवाह और गाइड वर्ड कोई है पर विचलन स्तर लिखा गया है (HZ-007); शीर्षक विषय घोषित करता है (HZ-006); नीचे विचलन = पैरामीटर + गाइड वर्ड और issues[] तथा skipped[] के दो चैनल, साथ में यह नोट कि खाली issues का अर्थ उत्तीर्ण नहीं है">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="dsh-hazplan-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में hazplan_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
+
+<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>hazplan_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में HAZOP वर्कशीट का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 warn, 6 जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-hazplan-check
 
@@ -389,7 +388,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 अंतिम कमांड `../_shared` का साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ।
 
-जाँच का मूल `src/check.ts` एक शुद्ध फ़ंक्शन `(input, ruleset, options) => Report` है, जिसमें प्लगइन-संदर्भ, I/O, घड़ी या मॉडल-पहुँच नहीं है, इसलिए पूरा नियम-समुच्चय बिना क्रेडेंशियल के इकाई-परीक्षण योग्य है; नियम-पैक `rules/hazplan-check.yaml` डेटा है, और उसे बदलने से नियम-समुच्चय बदल जाता है। तेज़ परीक्षण: `node samples/quickstart/run.mjs`। README की छवियाँ [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से क्रमादेशित रूप से बनती हैं (Python + Pillow, सदिश SVG, हल्का और गहरा), और बिना जोखिम दोबारा चलाई जा सकती हैं।
+जाँच का मूल `src/check.ts` एक शुद्ध फ़ंक्शन `(input, ruleset, options) => Report` है, जिसमें प्लगइन-संदर्भ, I/O, घड़ी या मॉडल-पहुँच नहीं है, इसलिए पूरा नियम-समुच्चय बिना क्रेडेंशियल के इकाई-परीक्षण योग्य है; नियम-पैक `rules/hazplan-check.yaml` डेटा है, और उसे बदलने से नियम-समुच्चय बदल जाता है। तेज़ परीक्षण: `node samples/quickstart/run.mjs`। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python + Pillow, सदिश SVG, हल्का और गहरा; दोबारा चलाना सुरक्षित); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुराने प्रोग्रामेटिक hero बैनर, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 

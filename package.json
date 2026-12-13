@@ -1,6 +1,6 @@
 {
   "name": "dsh-hazplan-check",
-  "version": "0.2.20",
+  "version": "0.2.21",
   "description": "HAZOP 分析表要素齐备性与偏差推导一致性核对（依据公开的危险与可操作性分析标准，仅提示差异，不作出定性结论）",
   "type": "module",
   "main": "lib/index.mjs",
@@ -27,6 +27,7 @@
     "CHANGELOG.md",
     "SECURITY.md",
     "docs/assets/quickstart.png",
+    "docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png",
     "samples",
     "TROUBLESHOOTING.md"
   ],

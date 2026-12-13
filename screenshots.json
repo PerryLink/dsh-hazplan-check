@@ -12,5 +12,38 @@
     "alt": "Animated dsh-hazplan-check terminal session",
     "caption": "Illustrative mockup: The same run, assembled line by line.",
     "illustrative": true
+  },
+  {
+    "path": "docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png",
+    "kind": "tool-result-card",
+    "alt": "dsh-hazplan-check real tool-result card: the hazplan_check call expanded in the DeepSeek Harness Web UI, showing its input arguments and output report",
+    "caption": "Real screenshot: the DSH v0.3.0-rc.1 Web UI rendering the hazplan_check tool result from a fixture session built with the plugin's real output (1 warn on the shipped HZ-001 sample, 6 checks skipped). Not a mockup.",
+    "real": true,
+    "dsh_version": "dsh-v0.3.0-rc.1",
+    "captured_at": "2026-12-13T12:25:36.002Z",
+    "viewport": "1440x900",
+    "session_fixture": "00-live/fleet-2026-12-13/assets/toolview-capture/fixtures-i/toolview-hazplan-20261213/session.v4.jsonl",
+    "session_id": "toolview-hazplan-20261213",
+    "generation_command": "DSH_HOME=<isolated> dsh web --no-open --port <p>  # then node fixtures-i/scripts/capture-real-i.mjs <token-url-file> fixtures-i/plan-hazplan.json",
+    "selectors": {
+      "tool_card": "[data-tool=\"hazplan_check\"]",
+      "card_state_ok": "[data-tool=\"hazplan_check\"][data-state=\"ok\"]",
+      "expand_turn_process": "button[data-turn-process]",
+      "expand_tool_group": "button[data-process-activity=\"tools\"]",
+      "expand_card": "[data-tool=\"hazplan_check\"] [data-disclosure-row]"
+    },
+    "assertions": [
+      "the fixture session declares exactly 1 tool call (hazplan_check) run on the repo's shipped HZ-001-unsafe.json quickstart sample; the capture targets its single [data-tool=\"hazplan_check\"] card",
+      "card data-state == \"ok\" (data-variant \"others\")",
+      "card innerText contains \"hazplan_check\", the absolute sample path and the real Markdown report starting with \"# dsh-hazplan-check 检查结果\"",
+      "output contains \"统计：错误 0 · 提示 1 · 参考 0\" and the sections \"## 差异明细\" / \"### warn（1 条）\"",
+      "output contains the real finding line \"`HZ-001` [第1行] 第 1 行缺少 原因\" with its cited clause and suggested fix",
+      "output contains \"`HZ-005`：规则库未配置 riskLevels\" — the skipped channel is not a pass",
+      "page contains the real final assistant summary \"核对完成：共 1 条提示（error 0 / warn 1 / info 0），另有 6 项检查未执行。\"",
+      "zero page errors; viewport 1440x900; PNG 104,273 B <= 400 KB",
+      "PNG sha256 equals the committed docs/assets copy (85f85a8200ae15a5e72e304cfdfe57cd51247dd10558a91c2a08f398b4bd5054)"
+    ],
+    "image_sha256": "85f85a8200ae15a5e72e304cfdfe57cd51247dd10558a91c2a08f398b4bd5054",
+    "image_bytes": 104273
   }
 ]

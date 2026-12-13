@@ -1,13 +1,12 @@
 <div align="center">
 
-<picture>
-  <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-zh-dark.webp">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-hero-zh-light.webp" width="100%" alt="dsh-hazplan-check 配图：左列是插件名、两行价值句与页脚；右侧是一份 HAZOP 工作表的两行样例——第 1 行的原因为空（HZ-001），第 2 行工艺参数为流量、引导词为无，偏差却写成「液位高」（HZ-007）；表头已声明 subject（HZ-006）；下方是偏差等于工艺参数与引导词组合的推导，以及 issues[]、skipped[] 两条输出通道，并注明空 issues 不等于通过">
-</picture>
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="dsh-hazplan-check 真实工具结果卡片：DeepSeek Harness Web UI 中 hazplan_check 工具调用展开后的输入参数与输出核对报告">
+
+<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>hazplan_check</code> 工具结果的真实渲染——输入为 HAZOP 分析表文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 warn、6 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-hazplan-check
 
-当前版本 `0.2.20`。
+当前版本 `0.2.21`。
 
 **逐行核对 HAZOP 分析表：哪一行、哪一栏、差什么，一次列清。**
 
@@ -361,7 +360,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 最后一项把 `../_shared` 的共享件同步进 `src/shared/`；每次改动共享件后都要重跑。
 
-核对核心 `src/check.ts` 是纯函数 `(input, ruleset, options) => Report`，不碰插件上下文、I/O、时钟与模型，因此整套规则可以脱离凭据单测；规则库 `rules/hazplan-check.yaml` 是数据，替换它即换规则集。快速试跑：`node samples/quickstart/run.mjs`。配图由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 程序化生成（Python + Pillow，SVG 矢量、深浅双版），可重复执行。
+核对核心 `src/check.ts` 是纯函数 `(input, ruleset, options) => Report`，不碰插件上下文、I/O、时钟与模型，因此整套规则可以脱离凭据单测；规则库 `rules/hazplan-check.yaml` 是数据，替换它即换规则集。快速试跑：`node samples/quickstart/run.mjs`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python + Pillow，SVG 矢量、深浅双版；可重复执行）；**README 的 hero 已换成真实截图** `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 
