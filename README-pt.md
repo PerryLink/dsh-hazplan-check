@@ -47,9 +47,9 @@ Registra uma única ferramenta `hazplan_check`. O núcleo de verificação é um
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hazplan-check: o material é lido como WorksheetInput por parseMaterial(); três linhas de exemplo cruzam seis regras de linha numa matriz de resultados (× diferença vai para issues[], √ executada sem diferença também vai para skipped[], – não executada vai para skipped[]); o subject do cabeçalho é verificado à parte por HZ-006; HZ-007 exige que o desvio seja parâmetro mais palavra-guia; os dois canais alimentam a projeção de buildView()">
 </picture>
 
-![dsh-hazplan-check: execução real de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
-*Repetição animada de uma execução real registrada neste repositório.*
+*Mockup ilustrativo: quadros animados renderizados a partir da saída real do comando neste repositório (não é uma captura de tela).*
 
 ## Instalação em três passos
 

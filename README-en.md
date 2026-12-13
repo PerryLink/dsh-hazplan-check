@@ -7,7 +7,7 @@
 
 # dsh-hazplan-check
 
-Current version `0.2.19`.
+Current version `0.2.20`.
 
 **Check a HAZOP worksheet line by line: which row, which column, what is missing — in one list.**
 
@@ -49,9 +49,9 @@ It registers one `hazplan_check` tool. The check core is a pure function: no net
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check structure: the material is read into a WorksheetInput by parseMaterial(); three sample rows meet six row-level rules in a scorecard grid (× difference goes to issues[], √ executed with no difference also goes to skipped[], – not executed goes to skipped[]); the header subject is checked separately by HZ-006; HZ-007 requires the deviation to equal parameter plus guide word; both channels feed the buildView() projection">
 </picture>
 
-![dsh-hazplan-check: real terminal run](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check: illustrative terminal-output render](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
-*Animated replay of a real run recorded in this repository.*
+*Illustrative mockup: animated frames rendered from the real command output in this repository (not a screenshot).*
 
 ## Three-step setup
 

@@ -7,7 +7,7 @@
 
 # dsh-hazplan-check
 
-当前版本 `0.2.19`。
+当前版本 `0.2.20`。
 
 **逐行核对 HAZOP 分析表：哪一行、哪一栏、差什么，一次列清。**
 
@@ -40,9 +40,9 @@ dsh plugin --profile <name> add dsh-hazplan-check
 
 ## 它是什么
 
-![dsh-hazplan-check 真实终端运行](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check 终端输出示意渲染](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
-*本仓库一次真实运行的动图回放。*
+*示意动图（Illustrative mockup）：由本仓库真实命令输出渲染的示意帧，不是真实截图。*
 
 `dsh-hazplan-check` 读取一份 HAZOP 分析表——行按表格自身的列名组织（中英文列名都认），表头可选地写明分析对象——核对的是这份表格自身：每行是否填了模板要求的栏目（默认 `偏差` 与 `原因`）、每行是否写明 `节点`、`引导词` 是否取自标准表1与表2或本次分析事先声明的清单、每行是否看得出偏差来自哪个要素、`风险等级` 是否出自本机构的风险档位、表头能否识别分析对象，以及每个 `偏差` 是否字面上包含 `工艺参数` 经 `引导词` 读出的组合。因缺列而无法执行的核对会进入 `skipped`，不会静默通过。
 

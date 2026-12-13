@@ -47,9 +47,9 @@ dsh plugin --profile <name> add dsh-hazplan-check
   <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check संरचना: सामग्री parseMaterial() से WorksheetInput में पढ़ी जाती है; तीन नमूना पंक्तियाँ परिणाम-मैट्रिक्स में छह पंक्ति-स्तरीय नियमों से मिलती हैं (× अंतर issues[] में जाता है, √ चली पर बिना अंतर भी skipped[] में जाती है, – नहीं चली skipped[] में जाती है); शीर्षक subject की जाँच HZ-006 अलग से करता है; HZ-007 चाहता है कि विचलन = पैरामीटर + गाइड वर्ड; दोनों चैनल buildView() के प्रोजेक्शन में मिलते हैं">
 </picture>
 
-![dsh-hazplan-check का असली टर्मिनल रन](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
+![dsh-hazplan-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
 
-*इस रिपॉज़िटरी में दर्ज असली रन का एनिमेटेड रीप्ले।*
+*इलस्ट्रेटिव मॉकअप: इस रिपॉज़िटरी में असली कमांड आउटपुट से रेंडर किए गए एनिमेटेड फ़्रेम (स्क्रीनशॉट नहीं)।*
 
 ## तीन चरणों में शुरुआत
 
