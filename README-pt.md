@@ -6,6 +6,8 @@
 
 # dsh-hazplan-check
 
+Versão atual `0.2.21`.
+
 **Verifique uma folha de trabalho HAZOP linha a linha: qual linha, qual coluna, o que falta — numa única lista.**
 
 Uma ferramenta de verificação de folhas de trabalho para equipas de segurança de processos e HAZOP: lê uma folha, aplica um pacote de regras versionado à sua completude e à derivação de desvios, e apenas lista diferenças — nunca um veredicto de conformidade.

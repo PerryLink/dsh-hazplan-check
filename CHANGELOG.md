@@ -2,6 +2,10 @@
 
 ## [Unreleased]
 
+### Fixed
+
+- Docs: add the missing `current version` line to README-es/pt/hi (`0.2.21`, matching `package.json`).
+
 ## [0.2.21] - 2026-12-13
 
 ### Changed
