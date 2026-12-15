@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-hazplan-check: a chamada hazplan_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png" width="100%" alt="Cartão real do resultado da ferramenta dsh-hazplan-check: a chamada hazplan_check expandida na interface web do DeepSeek Harness, com os seus argumentos de entrada e o relatório de saída">
 
-<sub>Captura real (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): representação da interface web do resultado de <code>hazplan_check</code> — o caminho da folha HAZOP como entrada e o relatório Markdown real da ferramenta como saída (1 warn, 6 verificações não executadas). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
+<sub>Captura real (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): representação da interface web do resultado de <code>hazplan_check</code> — o caminho da folha HAZOP como entrada e o relatório Markdown real da ferramenta como saída (1 warn, 1 verificação não executada). A sessão é um fixture construído a partir da saída real da ferramenta e carregado pelo host, não um mockup.</sub>
 
 # dsh-hazplan-check
 
@@ -12,7 +12,7 @@ Versão atual `0.2.21`.
 
 Uma ferramenta de verificação de folhas de trabalho para equipas de segurança de processos e HAZOP: lê uma folha, aplica um pacote de regras versionado à sua completude e à derivação de desvios, e apenas lista diferenças — nunca um veredicto de conformidade.
 
-Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+Última verificação: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [Instalar](#instalação-em-três-passos) · [Configuração](#configuração) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -45,7 +45,7 @@ Registra uma única ferramenta `hazplan_check`. O núcleo de verificação é um
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hazplan-check: o material é lido como WorksheetInput por parseMaterial(); três linhas de exemplo cruzam seis regras de linha numa matriz de resultados (× diferença vai para issues[], √ executada sem diferença também vai para skipped[], – não executada vai para skipped[]); o subject do cabeçalho é verificado à parte por HZ-006; HZ-007 exige que o desvio seja parâmetro mais palavra-guia; os dois canais alimentam a projeção de buildView()">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="Estrutura do dsh-hazplan-check: o material é lido como WorksheetInput por parseMaterial(); três linhas de exemplo cruzam seis regras de linha numa matriz de resultados (× diferença vai para issues[], √ executada sem diferença não vai para nenhuma lista, – não executada vai para skipped[]); o subject do cabeçalho é verificado à parte por HZ-006; HZ-007 exige que o desvio seja parâmetro mais palavra-guia; os dois canais alimentam a projeção de buildView()">
 </picture>
 
 ![dsh-hazplan-check: mockup ilustrativo (saída real renderizada) de terminal](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
@@ -86,7 +86,7 @@ Registra uma única ferramenta `hazplan_check`. O núcleo de verificação é um
    ```text
    $ node samples/quickstart/run.mjs
    hazplan_check: 1 issue(s) — error 0, warn 1, info 0
-   skipped: 6
+   skipped: 1
    ```
 
    A mesma saída esperada está em `samples/quickstart/expected/result.json`.
@@ -175,6 +175,8 @@ Esta chamada é a saída real do plugin sobre o seu próprio fixture `HZ-001`, n
 ~~~
 
 *Observed from `tests/fixtures/HZ-001/HZ-001-unsafe.json (cases.json expects HZ-001 count 1); run via lib/index.mjs rules/hazplan-check.yaml`*
+
+- **Os relatórios trazem avisos de leitura** — a saída da ferramenta inclui também um campo `warnings` (na vista e em `reportJson`) com avisos não fatais ao ler o material (colunas desconhecidas, datas/horas ilegíveis, campos em falta, etc.); é um vetor vazio quando não há avisos.
 
 ## Configuração
 
@@ -352,7 +354,7 @@ O relatório completo de verificação de cláusulas, incluindo as fontes que fo
 
 | Superfície | Estado |
 |---|---|
-| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.3.0` e o host aplica-o desde 0.2.1 |
+| Harness | Faixa de peers `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — verificada para aceitar tanto `0.2.0-rc.2` quanto `0.2.1-rc.2`. `engines.dsh` é declarado como `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` e o host aplica-o desde 0.2.1 |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | Plataformas | Todas (ESM puro; sem código nativo, sem rede, sem chamada ao modelo) |
 | Modo de ferramenta | Funciona em `native` e `ptc`; para várias folhas use `ptc` |
@@ -390,7 +392,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 O último comando copia o kit partilhado de `../_shared` para `src/shared/`; volte a executá-lo após cada alteração partilhada.
 
-O núcleo de verificação `src/check.ts` é uma função pura `(input, ruleset, options) => Report` sem contexto de plugin, E/S, relógio nem acesso a modelo, por isso todo o conjunto de regras é testável unitariamente sem credenciais; o pacote de regras `rules/hazplan-check.yaml` é dado, e substituí-lo muda o conjunto de regras. Teste rápido: `node samples/quickstart/run.mjs`. O diagrama de estrutura e os banners hero programáticos continuam a ser gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow, SVG vetorial, claro e escuro; podem ser reexecutados sem risco); o **hero do README é agora uma captura real**, `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`, tirada com Playwright depois de a interface web do DSH v0.3.0-rc.1 renderizar uma sessão fixture com a saída real da ferramenta criada pela tuberia de `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado (2026-12-13). Os banners hero gerados antigos, o diagrama de fluxo e as imagens de demonstração ficam em `docs/assets/` para ligações externas.
+O núcleo de verificação `src/check.ts` é uma função pura `(input, ruleset, options) => Report` sem contexto de plugin, E/S, relógio nem acesso a modelo, por isso todo o conjunto de regras é testável unitariamente sem credenciais; o pacote de regras `rules/hazplan-check.yaml` é dado, e substituí-lo muda o conjunto de regras. Teste rápido: `node samples/quickstart/run.mjs`. O diagrama de estrutura e os banners hero programáticos continuam a ser gerados por [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) (Python + Pillow, SVG vetorial, claro e escuro; podem ser reexecutados sem risco); o **hero do README é agora uma captura real**, `docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png`, tirada com Playwright depois de a interface web do DSH v0.3.0-rc.2 renderizar uma sessão fixture com a saída real da ferramenta criada pela tuberia de `00-live/fleet-2026-12-13/assets/toolview-capture/` num `DSH_HOME` isolado (2026-12-14). Os banners hero gerados antigos, o diagrama de fluxo e as imagens de demonstração ficam em `docs/assets/` para ligações externas.
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 

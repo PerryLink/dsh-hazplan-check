@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="dsh-hazplan-check 真实工具结果卡片：DeepSeek Harness Web UI 中 hazplan_check 工具调用展开后的输入参数与输出核对报告">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png" width="100%" alt="dsh-hazplan-check 真实工具结果卡片：DeepSeek Harness Web UI 中 hazplan_check 工具调用展开后的输入参数与输出核对报告">
 
-<sub>真实截图（2026-12-13，DSH <code>dsh-v0.3.0-rc.1</code>）：Web UI 对 <code>hazplan_check</code> 工具结果的真实渲染——输入为 HAZOP 分析表文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 warn、6 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
+<sub>真实截图（2026-12-14，DSH <code>dsh-v0.3.0-rc.2</code>）：Web UI 对 <code>hazplan_check</code> 工具结果的真实渲染——输入为 HAZOP 分析表文件路径，输出为工具真实返回的 Markdown 核对报告（1 条 warn、1 项检查未执行）。会话由真实工具输出构造成 fixture，再交给宿主读取与渲染，非示意图。</sub>
 
 # dsh-hazplan-check
 
@@ -12,7 +12,7 @@
 
 面向工艺安全与 HAZOP 分析组的表格核对工具：读一份工作表，按版本化规则包检查齐备性与偏差推导的一致性——只列差异，不判合规。
 
-最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.1`（2026-12-12）。
+最近一次核验：DeepSeek Harness `dsh-v0.3.0-rc.2`（2026-12-12）。
 
 [安装](#三步上手) · [配置](#配置) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -49,7 +49,7 @@ dsh plugin --profile <name> add dsh-hazplan-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check 结构图：材料经 parseMaterial() 读成 WorksheetInput；三行示例表在核对矩阵里逐行对上六条行级规则（× 差异进 issues[]、√ 已执行无差异也进 skipped[]、– 未执行进 skipped[]），表头 subject 由 HZ-006 单独核对；HZ-007 要求偏差等于工艺参数与引导词的组合；两条通道汇入 buildView() 的投影">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check 结构图：材料经 parseMaterial() 读成 WorksheetInput；三行示例表在核对矩阵里逐行对上六条行级规则（× 差异进 issues[]、√ 已执行无差异不进任何列表、– 未执行进 skipped[]），表头 subject 由 HZ-006 单独核对；HZ-007 要求偏差等于工艺参数与引导词的组合；两条通道汇入 buildView() 的投影">
 </picture>
 
 ## 三步上手
@@ -86,7 +86,7 @@ dsh plugin --profile <name> add dsh-hazplan-check
    ```text
    $ node samples/quickstart/run.mjs
    hazplan_check: 1 issue(s) — error 0, warn 1, info 0
-   skipped: 6
+   skipped: 1
    ```
 
    期望输出也存放在 `samples/quickstart/expected/result.json`。
@@ -161,6 +161,8 @@ dsh plugin --profile <name> add dsh-hazplan-check
 ~~~
 
 *Observed from `tests/fixtures/HZ-001/HZ-001-unsafe.json (cases.json expects HZ-001 count 1); run via lib/index.mjs rules/hazplan-check.yaml`*
+
+- **报告附带解析提示** —— 工具输出还包含 `warnings` 字段（ReportView 与 `reportJson` 均带），汇集材料读取阶段的非致命提示（未知列名、无法解析的时间戳、缺字段等）；没有提示时是空数组。
 
 ## 配置
 
@@ -322,7 +324,7 @@ rows:
 
 | 项目 | 状态 |
 |---|---|
-| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.3.0` |
+| Harness | 对等版本范围 `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` —— 已实测同时接受 `0.2.0-rc.2` 与 `0.2.1-rc.2`。**已声明 `engines.dsh`**：0.2.1 起由宿主单独裁决，范围为 `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | 平台 | 全平台（纯 ESM；无原生代码、无联网、不调用模型） |
 | 工具模式 | `native` / `ptc` 均可；批量校验整个目录时建议 `ptc`，schema 成本只付一次 |
@@ -360,7 +362,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 最后一项把 `../_shared` 的共享件同步进 `src/shared/`；每次改动共享件后都要重跑。
 
-核对核心 `src/check.ts` 是纯函数 `(input, ruleset, options) => Report`，不碰插件上下文、I/O、时钟与模型，因此整套规则可以脱离凭据单测；规则库 `rules/hazplan-check.yaml` 是数据，替换它即换规则集。快速试跑：`node samples/quickstart/run.mjs`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python + Pillow，SVG 矢量、深浅双版；可重复执行）；**README 的 hero 已换成真实截图** `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.1 Web UI 渲染并 Playwright 截图（2026-12-13）。程序生成的旧 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用。
+核对核心 `src/check.ts` 是纯函数 `(input, ruleset, options) => Report`，不碰插件上下文、I/O、时钟与模型，因此整套规则可以脱离凭据单测；规则库 `rules/hazplan-check.yaml` 是数据，替换它即换规则集。快速试跑：`node samples/quickstart/run.mjs`。结构图与程序化 hero 横幅仍由 [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) 生成（Python + Pillow，SVG 矢量、深浅双版；可重复执行）；**README 的 hero 已换成真实截图** `docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png`——由 `00-live/fleet-2026-12-13/assets/toolview-capture/` 的管线在隔离 `DSH_HOME` 中构造真实工具输出会话，再由 DSH v0.3.0-rc.2 Web UI 渲染并 Playwright 截图（2026-12-14）。程序生成的旧 hero 横幅、流程图与演示图保留在 `docs/assets/` 供外链使用。
 
 Topics：`deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 

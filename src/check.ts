@@ -18,7 +18,7 @@ import { paramStrings, ruleById } from './shared/ruleset.ts'
 import { issueId, makeReport } from './shared/report.ts'
 import { COLUMNS } from './model.ts'
 import type { Issue, Locator, Report, Skipped } from './shared/report.ts'
-import type { Ruleset } from './shared/rules.ts'
+import type { Rule, Ruleset } from './shared/rules.ts'
 import type { WorksheetInput, WorksheetRow } from './model.ts'
 
 /** Options that come from the plugin configuration rather than the rule pack. */
@@ -75,6 +75,24 @@ function filled(value: string | undefined): boolean {
   return value !== undefined && value.trim() !== ''
 }
 
+/** Resolve a rule field name or sheet column alias to the canonical model key. */
+function canonicalField(field: string): string {
+  const wanted = field.trim().toLowerCase()
+  for (const [key, aliases] of Object.entries(COLUMNS)) {
+    if (key.toLowerCase() === wanted) return key
+    if (aliases.some((alias) => alias.trim().toLowerCase() === wanted)) return key
+  }
+  return field
+}
+
+/** Read the rule's nested `check.values` list (used by HZ-003/HZ-005). */
+function checkValues(rule: Rule): string[] {
+  const check = rule.params.check
+  if (typeof check !== 'object' || check === null || Array.isArray(check)) return []
+  const raw = (check as Record<string, unknown>).values
+  return Array.isArray(raw) ? raw.filter((value): value is string => typeof value === 'string' && value.trim() !== '') : []
+}
+
 /** The guide words of the standard's tables 1 and 2, plus the common variants. */
 const STANDARD_GUIDE_WORDS = new Set([
   '无',
@@ -106,7 +124,12 @@ function checkRowCompleteness(context: RuleContext): void {
   const declared = paramStrings(rule, 'requiredFields', [])
   const required = declared.length > 0 ? declared : ['偏差', '原因']
   for (const row of context.input.rows) {
-    const missing = required.filter((field) => !filled(row.fields[field]))
+    const missing = required.filter((field) => {
+      const key = canonicalField(field)
+      const canonical = (row as unknown as Record<string, unknown>)[key]
+      const value = typeof canonical === 'string' ? canonical : (row.fields[key] ?? row.fields[field])
+      return !filled(value)
+    })
     if (missing.length === 0) continue
     context.add(
       ruleId,
@@ -136,7 +159,13 @@ function checkNodeRecorded(context: RuleContext): void {
 function checkGuideWords(context: RuleContext): void {
   const ruleId = 'HZ-003'
   const rule = ruleById(context.ruleset, ruleId)
-  const configured = context.options.guideWords ?? paramStrings(rule, 'guideWords', [])
+  const legacy = paramStrings(rule, 'guideWords', [])
+  const configured =
+    context.options.guideWords !== undefined && context.options.guideWords.length > 0
+      ? context.options.guideWords
+      : legacy.length > 0
+        ? legacy
+        : checkValues(rule)
   const allowed = new Set(configured.length > 0 ? configured : [...STANDARD_GUIDE_WORDS])
   const withWord = context.input.rows.filter((row) => filled(row.guideWord))
   if (withWord.length === 0) {
@@ -162,9 +191,9 @@ function checkDeviationTraceable(context: RuleContext): void {
   const ruleId = 'HZ-004'
   // The check needs the worksheet to carry the columns at all; if no row has either
   // value, the sheet is a different shape and the rule says so rather than firing.
-  const carriesColumns = context.input.columns.some(
-    (column) => column === '偏差' || column === '偏差描述' || column === 'deviation' || column === '工艺参数' || column === '参数',
-  )
+  const normalize = (value: string): string => value.toLowerCase().replace(/[\s\u3000_-]/g, '')
+  const wantedColumns = new Set([...COLUMNS.deviation, ...COLUMNS.parameter].map(normalize))
+  const carriesColumns = context.input.columns.some((column) => wantedColumns.has(normalize(column)))
   if (!carriesColumns) {
     context.skip(ruleId, '材料既没有偏差列也没有工艺参数列，无法核对偏离的可追溯性')
     return
@@ -185,7 +214,13 @@ function checkDeviationTraceable(context: RuleContext): void {
 function checkRiskVocabulary(context: RuleContext): void {
   const ruleId = 'HZ-005'
   const rule = ruleById(context.ruleset, ruleId)
-  const levels = context.options.riskLevels ?? paramStrings(rule, 'riskLevels', [])
+  const legacy = paramStrings(rule, 'riskLevels', [])
+  const levels =
+    context.options.riskLevels !== undefined && context.options.riskLevels.length > 0
+      ? context.options.riskLevels
+      : legacy.length > 0
+        ? legacy
+        : checkValues(rule)
   const withLevel = context.input.rows.filter((row) => filled(row.riskLevel))
   if (withLevel.length === 0) {
     context.skip(ruleId, '材料没有可识别的风险等级列或该列全为空，本条不适用')
@@ -270,14 +305,14 @@ function checkDeviationDerivation(context: RuleContext): void {
   }
 }
 
-const CHECKERS: readonly ((context: RuleContext) => void)[] = [
-  checkRowCompleteness,
-  checkNodeRecorded,
-  checkGuideWords,
-  checkDeviationTraceable,
-  checkRiskVocabulary,
-  checkSheetHeader,
-  checkDeviationDerivation,
+const CHECKERS: readonly { rules: readonly string[]; run: (context: RuleContext) => void }[] = [
+  { rules: ['HZ-001'], run: checkRowCompleteness },
+  { rules: ['HZ-002'], run: checkNodeRecorded },
+  { rules: ['HZ-003'], run: checkGuideWords },
+  { rules: ['HZ-004'], run: checkDeviationTraceable },
+  { rules: ['HZ-005'], run: checkRiskVocabulary },
+  { rules: ['HZ-006'], run: checkSheetHeader },
+  { rules: ['HZ-007'], run: checkDeviationDerivation },
 ]
 
 /**
@@ -307,7 +342,19 @@ export function runCheck(input: WorksheetInput, ruleset: Ruleset, options: Check
     },
   }
 
-  for (const checker of CHECKERS) checker(context)
+  const active = (ruleId: string): boolean => !disabled.has(ruleId) && (only.size === 0 || only.has(ruleId))
+  const rawAdd = context.add
+  context.add = (ruleId, locator, found, expected, fix) => {
+    if (active(ruleId)) rawAdd(ruleId, locator, found, expected, fix)
+  }
+  const rawSkip = context.skip
+  context.skip = (ruleId, reason) => {
+    if (active(ruleId)) rawSkip(ruleId, reason)
+  }
+  for (const checker of CHECKERS) {
+    if (!checker.rules.some(active)) continue
+    checker.run(context)
+  }
 
   const withNote = (reason: string): string => (options.skipNotes === undefined ? reason : `${reason}；${options.skipNotes}`)
   const skipped: Skipped[] = disabledAsSkipped(ruleset, [...disabled], withNote('该规则在当前配置中被禁用'))
@@ -317,11 +364,6 @@ export function runCheck(input: WorksheetInput, ruleset: Ruleset, options: Check
     if (disabled.has(ruleId) || (options.onlyRules.length > 0 && !only.has(ruleId))) continue
     skipped.push({ rule: ruleId, reason: withNote(reason) })
     already.add(ruleId)
-  }
-  for (const rule of ruleset.rules) {
-    if (disabled.has(rule.id) || base.fired.has(rule.id) || already.has(rule.id)) continue
-    if (options.onlyRules.length > 0 && !only.has(rule.id)) continue
-    skipped.push({ rule: rule.id, reason: withNote('材料满足该检查的前置条件且未发现差异条目') })
   }
   if (options.onlyRules.length > 0) {
     const notSelected = ruleset.rules.filter((rule) => !only.has(rule.id) && !disabled.has(rule.id))
@@ -340,5 +382,6 @@ export function runCheck(input: WorksheetInput, ruleset: Ruleset, options: Check
     checkedAt: options.checkedAt,
     issues: context.issues,
     skipped,
+    warnings: input.warnings,
   })
 }

@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png" width="100%" alt="dsh-hazplan-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में hazplan_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
+<img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png" width="100%" alt="dsh-hazplan-check का वास्तविक टूल-परिणाम कार्ड: DeepSeek Harness Web UI में hazplan_check कॉल खुला हुआ, उसके इनपुट आर्ग्युमेंट और आउटपुट जाँच रिपोर्ट के साथ">
 
-<sub>वास्तविक स्क्रीनशॉट (2026-12-13, DSH <code>dsh-v0.3.0-rc.1</code>): <code>hazplan_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में HAZOP वर्कशीट का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 warn, 6 जाँचें नहीं चलीं)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
+<sub>वास्तविक स्क्रीनशॉट (2026-12-14, DSH <code>dsh-v0.3.0-rc.2</code>): <code>hazplan_check</code> टूल-परिणाम का Web UI रेंडर — इनपुट में HAZOP वर्कशीट का पाथ और आउटपुट में टूल की वास्तविक Markdown जाँच रिपोर्ट (1 warn, 1 जाँच नहीं चली)। सत्र वास्तविक टूल-आउटपुट से बनाए fixture से लोड हुआ, कोई mockup नहीं।</sub>
 
 # dsh-hazplan-check
 
@@ -12,7 +12,7 @@
 
 प्रक्रिया-सुरक्षा और HAZOP टीमों के लिए वर्कशीट जाँच उपकरण: एक शीट पढ़ता है, संस्करणबद्ध नियम-पैक से उसकी पूर्णता और विचलन-व्युत्पत्ति की जाँच करता है, और केवल अंतर सूचीबद्ध करता है — अनुपालन का निर्णय कभी नहीं।
 
-अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.1` (2026-12-12).
+अंतिम सत्यापन: DeepSeek Harness `dsh-v0.3.0-rc.2` (2026-12-12).
 
 [इंस्टॉल](#तीन-चरणों-में-शुरुआत) · [कॉन्फ़िगरेशन](#कॉन्फ़िगरेशन) · [FAQ](#faq) · [简体中文](README.md) · [English](README-en.md) · [Español](README-es.md) · [Português](README-pt.md) · [हिन्दी](README-hi.md)
 
@@ -45,7 +45,7 @@ dsh plugin --profile <name> add dsh-hazplan-check
 
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-dark.svg">
-  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check संरचना: सामग्री parseMaterial() से WorksheetInput में पढ़ी जाती है; तीन नमूना पंक्तियाँ परिणाम-मैट्रिक्स में छह पंक्ति-स्तरीय नियमों से मिलती हैं (× अंतर issues[] में जाता है, √ चली पर बिना अंतर भी skipped[] में जाती है, – नहीं चली skipped[] में जाती है); शीर्षक subject की जाँच HZ-006 अलग से करता है; HZ-007 चाहता है कि विचलन = पैरामीटर + गाइड वर्ड; दोनों चैनल buildView() के प्रोजेक्शन में मिलते हैं">
+  <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-flow-v5-light.svg" width="100%" alt="dsh-hazplan-check संरचना: सामग्री parseMaterial() से WorksheetInput में पढ़ी जाती है; तीन नमूना पंक्तियाँ परिणाम-मैट्रिक्स में छह पंक्ति-स्तरीय नियमों से मिलती हैं (× अंतर issues[] में जाता है, √ चली पर बिना अंतर किसी सूची में नहीं जाती, – नहीं चली skipped[] में जाती है); शीर्षक subject की जाँच HZ-006 अलग से करता है; HZ-007 चाहता है कि विचलन = पैरामीटर + गाइड वर्ड; दोनों चैनल buildView() के प्रोजेक्शन में मिलते हैं">
 </picture>
 
 ![dsh-hazplan-check का इलस्ट्रेटिव टर्मिनल-आउटपुट रेंडर](https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-demo.gif)
@@ -86,7 +86,7 @@ dsh plugin --profile <name> add dsh-hazplan-check
    ```text
    $ node samples/quickstart/run.mjs
    hazplan_check: 1 issue(s) — error 0, warn 1, info 0
-   skipped: 6
+   skipped: 1
    ```
 
    वही अपेक्षित आउटपुट `samples/quickstart/expected/result.json` में भी है।
@@ -175,6 +175,8 @@ HZ-007 जिन संयोजकों को नज़रअंदाज़ 
 ~~~
 
 *Observed from `tests/fixtures/HZ-001/HZ-001-unsafe.json (cases.json expects HZ-001 count 1); run via lib/index.mjs rules/hazplan-check.yaml`*
+
+- **रिपोर्ट में पढ़ने की चेतावनियाँ शामिल हैं** — टूल आउटपुट में `warnings` फ़ील्ड भी है (व्यू और `reportJson` दोनों में) जो सामग्री पढ़ते समय मिली गैर-घातक चेतावनियाँ (अनजानी कॉलम, न पढ़ी जा सकने वाली तिथि/समय, छूटे क्षेत्र आदि) रखती है; न होने पर यह खाली सरणी होती है।
 
 ## कॉन्फ़िगरेशन
 
@@ -352,7 +354,7 @@ rows:
 
 | सतह | स्थिति |
 |---|---|
-| Harness | peer रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.2.0-0 <0.3.0` — `0.2.0-rc.2` और `0.2.1-rc.2` दोनों को स्वीकार करने के लिए सत्यापित। `engines.dsh` `>=0.2.1-0 <0.3.0` के रूप में घोषित है और 0.2.1 से होस्ट इसे लागू करता है |
+| Harness | peer रेंज `>=0.1.2-rc.1 <0.2.0 \|\| >=0.1.5-alpha.1 <0.2.0 \|\| >=0.1.6-0 <0.2.0 \|\| >=0.1.7-0 <0.2.0 \|\| >=0.2.0-0 <0.4.0-0 \|\| >=0.2.1-0 <0.4.0-0 \|\| >=0.2.2-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0 \|\| >=0.3.0-0 <0.4.0-0` — `0.2.0-rc.2` और `0.2.1-rc.2` दोनों को स्वीकार करने के लिए सत्यापित। `engines.dsh` `>=0.2.1-0 <0.4.0-0 \|\| >=0.2.3-0 <0.4.0-0` के रूप में घोषित है और 0.2.1 से होस्ट इसे लागू करता है |
 | Node | `^22.19.0 \|\| >=24.0.0` |
 | प्लेटफ़ॉर्म | सभी (शुद्ध ESM; कोई नेटिव कोड नहीं, कोई नेटवर्क नहीं, कोई मॉडल कॉल नहीं) |
 | टूल मोड | `native` और `ptc` में काम करता है; कई शीट के लिए `ptc` चुनें |
@@ -390,7 +392,7 @@ node ../scripts/sync-shared.mjs dsh-hazplan-check
 
 अंतिम कमांड `../_shared` का साझा किट `src/shared/` में कॉपी करता है; हर साझा बदलाव के बाद इसे दोबारा चलाएँ।
 
-जाँच का मूल `src/check.ts` एक शुद्ध फ़ंक्शन `(input, ruleset, options) => Report` है, जिसमें प्लगइन-संदर्भ, I/O, घड़ी या मॉडल-पहुँच नहीं है, इसलिए पूरा नियम-समुच्चय बिना क्रेडेंशियल के इकाई-परीक्षण योग्य है; नियम-पैक `rules/hazplan-check.yaml` डेटा है, और उसे बदलने से नियम-समुच्चय बदल जाता है। तेज़ परीक्षण: `node samples/quickstart/run.mjs`। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python + Pillow, सदिश SVG, हल्का और गहरा; दोबारा चलाना सुरक्षित); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-hazplan-check-tool-card-2026-12-13.png`, जिसे DSH v0.3.0-rc.1 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-13)। पुराने प्रोग्रामेटिक hero बैनर, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
+जाँच का मूल `src/check.ts` एक शुद्ध फ़ंक्शन `(input, ruleset, options) => Report` है, जिसमें प्लगइन-संदर्भ, I/O, घड़ी या मॉडल-पहुँच नहीं है, इसलिए पूरा नियम-समुच्चय बिना क्रेडेंशियल के इकाई-परीक्षण योग्य है; नियम-पैक `rules/hazplan-check.yaml` डेटा है, और उसे बदलने से नियम-समुच्चय बदल जाता है। तेज़ परीक्षण: `node samples/quickstart/run.mjs`। संरचना-आरेख और प्रोग्रामेटिक hero बैनर अब भी [`scripts/gen-readme-assets.py`](scripts/gen-readme-assets.py) से बनते हैं (Python + Pillow, सदिश SVG, हल्का और गहरा; दोबारा चलाना सुरक्षित); **README का hero अब वास्तविक स्क्रीनशॉट है** — `docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png`, जिसे DSH v0.3.0-rc.2 Web UI द्वारा वास्तविक टूल-आउटपुट वाले सत्र को रेंडर करने के बाद Playwright से लिया गया; सत्र `00-live/fleet-2026-12-13/assets/toolview-capture/` की पाइपलाइन ने अलग `DSH_HOME` में बनाया (2026-12-14)। पुराने प्रोग्रामेटिक hero बैनर, फ़्लो डायग्राम और डेमो चित्र बाहरी लिंक के लिए `docs/assets/` में बने रहते हैं।
 
 Topics: `deepseek-harness`, `dsh`, `dsh-plugin`, `cordis`, `hazplan`
 
