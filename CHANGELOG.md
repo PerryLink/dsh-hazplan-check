@@ -2,9 +2,15 @@
 
 ## [Unreleased]
 
+## [0.2.22] - 2026-12-15
+
 ### Fixed
 
 - Docs: add the missing `current version` line to README-es/pt/hi (`0.2.21`, matching `package.json`).
+
+### Fixed
+
+- Security, correctness, documentation, and DSH 0.3.x compatibility fixes from the 2026-12-14 audit; peer dependencies and docs aligned to the 0.3 line.
 
 ## [0.2.21] - 2026-12-13
 
