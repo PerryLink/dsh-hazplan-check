@@ -6,7 +6,7 @@
 
 # dsh-hazplan-check
 
-Versão atual `0.2.23`.
+Versão atual `0.2.24`.
 
 **Verifique uma folha de trabalho HAZOP linha a linha: qual linha, qual coluna, o que falta — numa única lista.**
 

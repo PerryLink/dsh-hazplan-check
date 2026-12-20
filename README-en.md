@@ -6,7 +6,7 @@
 
 # dsh-hazplan-check
 
-Current version `0.2.23`.
+Current version `0.2.24`.
 
 **Check a HAZOP worksheet line by line: which row, which column, what is missing — in one list.**
 
