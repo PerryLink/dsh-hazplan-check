@@ -1,3 +1,5 @@
+> **P0 法规时效预警（2026-05-01）** — 《中华人民共和国危险化学品安全法》（主席令第 64 号）已于 2026-05-01 施行，原《危险化学品安全管理条例》已废止，使用前请核对新法配套细则。
+
 <div align="center">
 
 <img src="https://raw.githubusercontent.com/PerryLink/dsh-hazplan-check/main/docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png" width="100%" alt="dsh-hazplan-check 真实工具结果卡片：DeepSeek Harness Web UI 中 hazplan_check 工具调用展开后的输入参数与输出核对报告">
