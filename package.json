@@ -1,7 +1,7 @@
 {
   "name": "dsh-hazplan-check",
   "version": "0.2.25",
-  "description": "HAZOP 分析表要素齐备性与偏差推导一致性核对（依据公开的危险与可操作性分析标准，仅提示差异，不作出定性结论）",
+  "description": "DeepSeek Harness 纯本地只读 HAZOP 分析表核查插件，按危险与可操作性分析标准核对节点、引导词、工艺参数、偏差推导一致性与风险档位并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
   "types": "lib/index.d.mts",
@@ -29,7 +29,8 @@
     "docs/assets/quickstart.png",
     "docs/assets/dsh-hazplan-check-tool-card-2026-12-14.png",
     "samples",
-    "TROUBLESHOOTING.md"
+    "TROUBLESHOOTING.md",
+    "docs/*.md"
   ],
   "scripts": {
     "check": "pnpm run typecheck && pnpm test && pnpm run check:citations && pnpm run check:readmes && pnpm run verify:self-contained && pnpm run check:lockfile",
@@ -70,6 +71,8 @@
     "dsh",
     "dsh-plugin",
     "cordis",
+    "hazop",
+    "process-safety",
     "hazplan"
   ],
   "author": {
