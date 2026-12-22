@@ -1,6 +1,6 @@
 {
   "name": "dsh-hazplan-check",
-  "version": "0.2.25",
+  "version": "0.2.26",
   "description": "DeepSeek Harness 纯本地只读 HAZOP 分析表核查插件，按危险与可操作性分析标准核对节点、引导词、工艺参数、偏差推导一致性与风险档位并输出差异清单",
   "type": "module",
   "main": "lib/index.mjs",
