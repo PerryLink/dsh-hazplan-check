@@ -28,6 +28,13 @@ DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线�
 dsh plugin --profile <name> add dsh-hazplan-check
 ```
 
+### 装完后第一句试试
+
+> 用自带样例跑一次这项检查，告诉我发现了几条问题、分别是什么级别。
+
+*(自带样例路径：`samples/quickstart/input/HZ-001-unsafe.json`，零准备直接可测)*
+
+
 2. 在 profile patch 中启用插件（可选配置本机构风险档位与自定义引导词）：
 
 ```yaml
@@ -42,9 +49,14 @@ dsh plugin --profile <name> add dsh-hazplan-check
 3. 验证插件已加载，并用仓库自带样例运行一次（需先执行 `pnpm run build` 生成 `lib/`）：
 
 ```sh
+# macOS / Linux
 dsh --profile <name> --dump-config | grep 'dsh-hazplan-check'
+# Windows PowerShell
+dsh --profile <name> --dump-config | Select-String 'dsh-hazplan-check'
 node samples/quickstart/run.mjs
 ```
+
+**首跑对话示例**：*「用 `dsh-hazplan-check` 核验我的 HAZOP / 危险源排查计划表，列出引导词与风险档位异常项。」*
 
 样例输出摘要为 `hazplan_check: 1 issue(s) — error 0, warn 1, info 0` 与 `skipped: 1`（对应 `samples/quickstart/expected/result.json`）。卸载请执行 `dsh plugin --profile <name> remove dsh-hazplan-check`。
 
