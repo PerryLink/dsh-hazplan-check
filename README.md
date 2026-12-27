@@ -5,7 +5,7 @@
 [English](README-en.md)
 
 <!-- automd:compat -->
-DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
+DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0` · Node `>=24.9.0 <25` · 纯离线本地只读插件
 <!-- automd:compat -->
 
 > **P0 法规时效预警（2026-05-01）**：《中华人民共和国危险化学品安全法》（主席令第 64 号）已于 2026-05-01 施行，原《危险化学品安全管理条例》已废止，使用前请核对新法配套细则。
@@ -60,6 +60,11 @@ node samples/quickstart/run.mjs
 
 样例输出摘要为 `hazplan_check: 1 issue(s) — error 0, warn 1, info 0` 与 `skipped: 1`（对应 `samples/quickstart/expected/result.json`）。卸载请执行 `dsh plugin --profile <name> remove dsh-hazplan-check`。
 
+
+### 从 DSH Desktop 市场安装
+
+所有 PerryLink 插件均可在 DSH Desktop 内置市场中浏览：**市场 → 来源 → 添加来源 → 粘贴** `https://perrylink-dsh-catalog.perrylink.workers.dev/catalog-source.json` **→ 选中**。安装仍需通过市场的 npm 身份校验与你的确认。
+
 ## 核心能力
 
 - **七条规则覆盖 HAZOP 工作表结构与推导**：核对单项问题与原因必填（`HZ-001`）、节点留痕（`HZ-002`）、标准表 1/表 2 或自定义引导词（`HZ-003`）、工艺要素识别（`HZ-004`）、本机构风险档位（`HZ-005`）、表头分析对象（`HZ-006`）与偏差组合推导一致性（`HZ-007`）。
@@ -99,7 +104,7 @@ node samples/quickstart/run.mjs
 
 ## 兼容性
 
-- **宿主与运行时**：DeepSeek Harness `>=0.4.0-alpha.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
+- **宿主与运行时**：DeepSeek Harness `>=0.4.0-rc.1 <0.5.0-0`、Node.js `>=24.9.0 <25`、包管理器 `pnpm@11.7.0`。
 - **变更记录**：版本更新与兼容说明见 [CHANGELOG.md](CHANGELOG.md)。
 
 ## 扩展与进阶
