@@ -1,6 +1,7 @@
 {
   "meta": {
     "title": "HAZOP worksheet check",
-    "description": "Check a HAZOP worksheet line by line: which row, which column, what is missing — in one list."
+    "description": "Check a HAZOP worksheet line by line: which row, which column, what is missing — in one list.",
+    "detail": "docs/MARKET-en.md"
   }
 }
